@@ -360,6 +360,12 @@ h2 {
   overflow: hidden;
 }
 
+.reel-frame.portrait {
+  max-width: 360px;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+}
+
 .reel-frame iframe,
 .reel-frame video {
   width: 100%;
