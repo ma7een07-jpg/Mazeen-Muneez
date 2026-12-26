@@ -101,6 +101,25 @@
   </div>
 </section>
 
+<section id="testimonials">
+  <div class="wrap">
+    <p class="section-label">Testimonials</p>
+    <h2>What clients say</h2>
+    <div class="t-track" tabindex="0">
+      <img src="assets/testimonials/amirul.jpg" width="1080" height="2340" loading="lazy" alt="Amirul Haikal, Marketing Lead, Tampines Rovers Football Club: Maz has been promptly showing up for our Home games in the past season, and the Club is grateful for his passion, commitment to the club, and ability to follow the proposed match event rundown.">
+      <img src="assets/testimonials/aizat.jpg" width="1080" height="2340" loading="lazy" alt="Aizat, Constituency Manager, Tampines West Community Sports Network: We hired Mazeen to host our watch party events, and he exceeded expectations. Professional, well-prepared and well-spoken as well, and quick on his feet, Mazeen kept the program running smoothly and knows how to engage the crowd well and bring up the mood of the event. If you need someone who can read the room and ignite the crowd, Mazeen is the man.">
+      <img src="assets/testimonials/kim.jpg" width="1080" height="2340" loading="lazy" alt="Kim Ng, Director of Marketing, Rookbook Sports: What made us confident in Mazeen from the start was his voice, it is genuinely unique and we are beyond proud to see how far he has come to sharpen his skills to a top-tier level. His brand of radio-ready delivery isn’t something you can fake, and it has made every part of our clients’ programmes, intros, transitions, and announcements, feel intentional and put-together, adding confidence to their activations. If you want a host whose voice alone brings credibility to your event, Mazeen is exactly who you need.">
+      <img src="assets/testimonials/jiatai.jpg" width="1080" height="2340" loading="lazy" alt="Jia Tai, groom: Maz was absolutely fantastic as our wedding emcee! From the first day we started this journey to the actual day, he helped us a lot to make sure everything ran smoothly and seamlessly, keeping the entire event well organised and on track. He is incredibly accommodating, especially when it came to our last minute requests and changes, and handled everything with such professionalism and ease. What truly stood out was his ability to liven up the atmosphere, bringing up the energy and creating an exciting, lively atmosphere throughout our wedding. He knew exactly how to get the guests going and making our special day even more memorable. Thank you mate, for your dedication, hard work and outstanding effort in making our wedding celebration such a wonderful experience. We truly appreciate everything you&#x27;ve done.">
+      <img src="assets/testimonials/nigel.jpg" width="1080" height="2340" loading="lazy" alt="Nigel, groom: Mazeen was a great emcee for our wedding. His outgoing personality made him a natural in the role despite it being his first wedding gig, and he made the effort to interact with both of our families to get them involved. He also facilitated our games smoothly and kept everyone entertained throughout the celebration. We&#x27;re grateful to have had him host our special day, and we&#x27;d recommend him to any couple looking for a warm and friendly emcee.">
+    </div>
+    <div class="t-controls">
+      <button type="button" class="btn btn-ghost" data-dir="-1" aria-label="Previous testimonial">&larr; Back</button>
+      <span class="t-count" aria-live="polite">1 / 5</span>
+      <button type="button" class="btn btn-ghost" data-dir="1" aria-label="Next testimonial">Next &rarr;</button>
+    </div>
+  </div>
+</section>
+
 <section id="gallery" class="gallery-section">
   <div class="wrap">
     <p class="section-label">In Action</p>
@@ -148,5 +167,32 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var track = document.querySelector('.t-track');
+  var slides = track.querySelectorAll('img');
+  var count = document.querySelector('.t-count');
+  function current() {
+    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) return slides.length - 1;
+    return Math.round(track.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft));
+  }
+  var index = 0;
+  track.addEventListener('scroll', function () {
+    index = current();
+    count.textContent = (index + 1) + ' / ' + slides.length;
+  });
+  document.querySelectorAll('.t-controls button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var dir = Number(b.dataset.dir);
+      var step = slides[1].offsetLeft - slides[0].offsetLeft;
+      var max = track.scrollWidth - track.clientWidth;
+      var left = track.scrollLeft + dir * step;
+      if (dir > 0 && track.scrollLeft >= max - 2) left = 0;
+      if (dir < 0 && track.scrollLeft <= 2) left = max;
+      track.scrollTo({ left: left, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
 </body>
 </html>
