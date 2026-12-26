@@ -534,3 +534,47 @@ button:focus-visible {
   outline: 2px solid var(--sage-deep);
   outline-offset: 3px;
 }
+
+/* ---------- Testimonials ---------- */
+
+.t-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.t-track img {
+  flex: 0 0 min(88%, 340px);
+  width: min(88%, 340px);
+  height: auto;
+  align-self: flex-start;
+  scroll-snap-align: start;
+  border-radius: 6px;
+}
+
+.t-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.t-controls button {
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.t-count {
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+@media (min-width: 721px) {
+  .t-count {
+    display: none;
+  }
+}
